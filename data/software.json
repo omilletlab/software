@@ -62,5 +62,46 @@
     "citations": [
       "mr-shift-paper"
     ]
+  },
+  {
+    "id": "lipocharts",
+    "name": "LipoCharts",
+    "description": "Places NMR lipoprotein values within an age- and sex-specific reference population and generates a Metabolic Health Report.",
+    "version": "1.0.0",
+    "languages": [
+      "Python"
+    ],
+    "interfaces": [
+      "API",
+      "CLI",
+      "Web interface"
+    ],
+    "github": "https://github.com/omilletlab/lipocharts",
+    "license": {
+      "label": "Academic & non-commercial use",
+      "url": "https://github.com/omilletlab/lipocharts/blob/main/LICENSE"
+    },
+    "documentation": "https://omilletlab.github.io/lipocharts/",
+    "application": "https://lipocharts.streamlit.app/",
+    "publications": [
+      {
+        "id": "lipocharts-paper",
+        "label": "Publication",
+        "title": "Age- and sex-specific lipoprotein profiles in general and cardiometabolic population cohorts",
+        "doi": "10.1016/j.ebiom.2025.106021",
+        "url": "https://doi.org/10.1016/j.ebiom.2025.106021"
+      }
+    ],
+    "citations": [
+      "lipocharts-paper",
+      "metscore-paper"
+    ],
+    "citationHeadings": {
+      "lipocharts-paper": "LipoCharts reference population",
+      "metscore-paper": "MetSCORE"
+    },
+    "citationNotes": {
+      "metscore-paper": "Cite this publication if you use the MetSCORE results."
+    }
   }
 ]

@@ -101,6 +101,7 @@
 
   <script>
     let citationData = {};
+    let allPublications = [];
 
     function createLink(label, url, primary = false) {
       if (!url) return null;
@@ -126,11 +127,10 @@
     }
 
     function getCitationPublications(software) {
-      const citationIds = new Set(software.citations || []);
-
-      return (software.publications || []).filter(publication =>
-        citationIds.has(publication.id)
-      );
+      // A citation may reference a publication defined in another entry.
+      return (software.citations || [])
+        .map(id => allPublications.find(publication => publication.id === id))
+        .filter(Boolean);
     }
 
     async function copyText(button, text) {
@@ -168,7 +168,7 @@
       URL.revokeObjectURL(url);
     }
 
-    function createCitationBlock(publication, showLabel = false) {
+    function createCitationBlock(publication, showLabel = false, headingText) {
       const generatedCitation = citationData[publication.id];
 
       const section = document.createElement("section");
@@ -177,7 +177,7 @@
       if (showLabel) {
         const heading = document.createElement("h3");
         heading.textContent =
-          publication.label || publication.title || "Publication";
+          headingText || publication.label || publication.title || "Publication";
 
         section.appendChild(heading);
       }
@@ -242,9 +242,20 @@
       const showLabels = publications.length > 1;
 
       publications.forEach(publication => {
-        content.appendChild(
-          createCitationBlock(publication, showLabels)
+        const block = createCitationBlock(
+          publication,
+          showLabels,
+          software.citationHeadings?.[publication.id]
         );
+        const noteText = software.citationNotes?.[publication.id];
+
+        if (noteText) {
+          const note = document.createElement("p");
+          note.textContent = noteText;
+          block.querySelector(".citation-text").before(note);
+        }
+
+        content.appendChild(block);
       });
 
       dialog.showModal();
@@ -373,6 +384,8 @@
             citationError
           );
         }
+
+        allPublications = software.flatMap(item => item.publications || []);
 
         software.forEach(item => {
           grid.appendChild(createSoftwareCard(item));
