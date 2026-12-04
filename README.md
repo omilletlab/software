@@ -55,6 +55,10 @@ Publications that users should cite when using the software are referenced by th
 
 This keeps publication metadata in a single location and avoids duplicating DOI or title information.
 
+An optional `citationHeadings` object maps a publication ID to the heading used in that entry's citation dialog instead of the publication label.
+
+A `citations` entry may reference a publication defined in another software entry. An optional `citationNotes` object maps a publication ID to a note shown in the citation dialog, for example when a citation applies only in some cases.
+
 ### Generated citation data
 
 Formatted citations and BibTeX entries are generated automatically from DOI metadata.
